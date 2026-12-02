@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHAYAK – OA early detection kit for the North Eastern Region</title>
+<meta name="description" content="A wearable multimodal AI kit that screens osteoarthritis risk at the doorstep, works offline, and speaks local languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">SAHAYAK</a>
+  <nav aria-label="Primary">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#kit">The kit</a>
+    <a href="#feasibility">Feasibility</a><a href="#impact">Impact</a><a href="#research">Research</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="tag">Smart India Hackathon 2026 · SIH26004</p>
+    <h1>Knee damage shouldn’t wait for a specialist 200 km away.</h1>
+    <p class="lead">SAHAYAK is a wearable kit that screens osteoarthritis (OA) risk at the doorstep. It works offline, reports in local languages, and tells health workers who needs an X-ray or MRI.</p>
+    <p class="cta"><a class="btn" href="#try">Try the risk demo</a><a class="btn ghost" href="https://oa-imaging-analysis.streamlit.app" target="_blank" rel="noopener">Open working dashboard</a></p>
+  </div>
+  <figure class="hero-fig" aria-label="Sensor placement on the body">
+    <svg viewBox="0 0 220 380" role="img" aria-labelledby="bt">
+      <title id="bt">Body outline with sensor positions: waist, knee, shin and foot</title>
+      <path class="body" d="M110 20a18 18 0 1 1 0 36a18 18 0 0 1 0-36ZM82 66h56l10 110-12 6-6 70 10 98h-22l-8-92-8 92H80l10-98-6-70-12-6Z"/>
+      <g class="node"><circle cx="110" cy="132" r="7"/><circle cx="96" cy="228" r="7"/><circle cx="98" cy="300" r="7"/></g>
+      <g class="fsr"><rect x="84" y="360" width="12" height="10" rx="2"/><rect x="100" y="360" width="12" height="10" rx="2"/></g>
+      <g class="lbl"><text x="132" y="136">IMU · waist/back</text><text x="12" y="232">IMU · knee</text><text x="118" y="304">IMU · shin</text><text x="118" y="370">FSR · foot pressure</text></g>
+    </svg>
+    <figcaption>4 IMU + 4 FSR points feed one ESP32 over a single walk.</figcaption>
+  </figure>
+</section>
+
+<section id="problem" class="band">
+  <div class="wrap two">
+    <div><h2>OA in the North East is found late.</h2></div>
+    <div>
+      <p>Remote communities have little access to orthopaedic specialists or imaging, so joint damage progresses unchecked before anyone sees it.</p>
+      <p>Early screening lets families act on prevention and referral sooner. That means less disability, lower treatment cost, and less pressure on the region’s few specialists.</p>
+      <p class="note">Hill terrain matters: in a Tripura hill-community study (200 people), the knee was the most affected joint at 85%.</p>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="wrap demo">
+  <div>
+    <h2>See how multimodal screening combines signals</h2>
+    <p>Move the sliders the way an ASHA/ANM would record them. The demo uses a simple weighted score to show the idea. It is not the trained model and not a diagnosis.</p>
+    <label class="lang">Report language
+      <select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option></select>
+    </label>
+  </div>
+  <div class="panel">
+    <div class="sl"><label for="pain" data-k="pain">Knee pain</label><input id="pain" type="range" min="0" max="10" value="3"><output></output></div>
+    <div class="sl"><label for="stiff" data-k="stiff">Morning stiffness (minutes)</label><input id="stiff" type="range" min="0" max="60" value="10"><output></output></div>
+    <div class="sl"><label for="rom" data-k="rom">Knee bend range (degrees)</label><input id="rom" type="range" min="60" max="140" value="120"><output></output></div>
+    <div class="sl"><label for="asym" data-k="asym">Left–right foot pressure gap (%)</label><input id="asym" type="range" min="0" max="40" value="8"><output></output></div>
+    <div class="result" id="result" aria-live="polite">
+      <div class="meter"><span id="bar"></span></div>
+      <p class="lvl" id="lvl"></p><p id="act"></p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>One visit, from doorstep to dashboard</h2>
+    <ol class="steps">
+      <li><h3>Register</h3><p>Name, age, village and preferred language.</p></li>
+      <li><h3>Capture</h3><p>Wearable sensors, a symptom questionnaire, and a manual synovial-fluid gross test entry.</p></li>
+      <li><h3>Fuse and score</h3><p>The on-device TFLite model combines all inputs into Low, Moderate or High risk.</p></li>
+      <li><h3>Report offline</h3><p>A visual report in the local language, stored on the device SD card.</p></li>
+      <li><h3>Sync and refer</h3><p>Records go to the PHC dashboard when internet returns. High risk leads to X-ray/MRI and lab tests.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="kit" class="wrap">
+  <h2>The kit and the stack</h2>
+  <div class="grid">
+    <article><h3>Hardware</h3><ul><li>ESP32 controller with BLE</li><li>MPU6050 ×2: knee angle and back movement</li><li>FSR ×4: gait and foot pressure</li><li>Skin temperature sensor</li><li>Rechargeable Li-Po battery</li></ul></article>
+    <article><h3>Edge software</h3><ul><li>Embedded C/C++ for real-time sensor control</li><li>BLE for low-power transfer to a phone or tablet</li><li>TFLite for offline inference</li><li>SD card for local storage</li></ul></article>
+    <article><h3>AI</h3><ul><li>Python, Pandas, NumPy for features</li><li>Scikit-learn Random Forest for risk class and feature importance</li><li>TensorFlow/PyTorch, exported via ONNX/TFLite</li></ul></article>
+    <article><h3>App and data</h3><ul><li>React/Next.js, Flask/FastAPI, Streamlit, Chart.js</li><li>SQLite on device, PostgreSQL at the PHC/cloud</li><li>HTTPS and JWT for secure sync</li></ul></article>
+  </div>
+</section>
+
+<section id="feasibility" class="band">
+  <div class="wrap">
+    <h2>Known risks, and how we handle them</h2>
+    <table>
+      <thead><tr><th scope="col">Challenge</th><th scope="col">Response</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sensor accuracy</th><td>Calibrate before each session; use multiple readings for movement analysis.</td></tr>
+        <tr><th scope="row">Model accuracy</th><td>Train and validate on labelled datasets; extract sensor, clinical and image features before fusion. NER-specific validation is future work.</td></tr>
+        <tr><th scope="row">Rural connectivity</th><td>Store on the device; sync when internet is available.</td></tr>
+        <tr><th scope="row">Battery and wearability</th><td>ESP32 low-power modes and compact sensor placement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="impact" class="wrap">
+  <h2>Who benefits</h2>
+  <div class="grid three">
+    <article><h3>Families</h3><p>Only genuinely high-risk cases are referred onward, cutting unnecessary specialist trips and out-of-pocket diagnostics.</p></article>
+    <article><h3>ASHA/ANM workers and PHCs</h3><p>Fits the existing health network. No new cadre of staff is needed to run it.</p></article>
+    <article><h3>The region</h3><p>Low-cost parts, digital reports instead of paper forms, and low-power sensors for long field camps.</p></article>
+  </div>
+</section>
+
+<section id="research" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Why multimodal</h2>
+      <p>X-ray CNNs catch structural change but miss gait, foot pressure and pain. IMU-only systems miss clinical and radiographic information. SAHAYAK combines IMUs, FSRs, a questionnaire and optional X-ray in one low-cost, offline pipeline.</p>
+      <p><a href="https://docs.google.com/document/d/1iPpwVg3uwle8L_r1VOpZDYIlou5oNpyO6RwTguc8bZ8/edit?usp=sharing" target="_blank" rel="noopener">Read the detailed report</a> · <a href="https://github.com/oa-imaging-analysis" target="_blank" rel="noopener">GitHub repository</a> · <a href="https://www.youtube.com/channel/UCg9ey8gOvaFH6Bn4zvQl7rA" target="_blank" rel="noopener">Video</a></p>
+    </div>
+    <div>
+      <h3>Datasets</h3>
+      <ul class="refs"><li>Osteoarthritis Initiative: 4,796 participants, X-ray, MRI, clinical data</li><li>NIAMS OA clinical reference for the symptom questionnaire</li><li>Hill-community OA studies from Bangladesh (Haque 2015; Rashid 2025)</li></ul>
+      <h3>References</h3>
+      <ul class="refs"><li>Kotti et al. (2017), Med Eng Phys 43, 19–29</li><li>Ma et al. (2025), Cell Rep Phys Sci 6(3), 102438</li><li>Prabhakar et al. (2022), J Sens Actuator Netw 11(3), 48</li><li>Lim et al. (2019), Int J Environ Res Public Health 16(7), 1281</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>TeamPOSSIBLE</strong> · Team ID 168006 · Problem statement SIH26004, MedTech / BioTech / HealthTech, Hardware</p>
+  <p class="note">SAHAYAK is a screening aid, not a diagnostic device. Final diagnosis needs a clinician.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
